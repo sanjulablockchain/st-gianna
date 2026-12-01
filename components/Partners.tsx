@@ -8,7 +8,6 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useParallax } from "@/hooks/useParallax";
 import {
   HubIcon,
-  BiotechIcon,
   NightlightIcon,
   SportsGymnasticsIcon,
   VerifiedUserIcon,
@@ -35,7 +34,7 @@ const PARTNERS: Partner[] = [
   {
     name: "Serendib Healthways",
     role: "Pediatric IPA",
-    icon: BiotechIcon,
+    icon: HubIcon,
     body: "Our pediatric HMO/IPA partner, giving HMO families access to the whole Kids & Teens network.",
     image: "/images/photo-counseling-session.jpg",
     href: "https://www.serendibhealthways.com",
