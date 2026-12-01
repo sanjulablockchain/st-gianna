@@ -15,7 +15,16 @@ import {
   ArrowOutwardIcon,
 } from "@/components/icons";
 
-const PARTNERS = [
+type Partner = {
+  name: string;
+  role: string;
+  icon: typeof HubIcon;
+  body: string;
+  image: string;
+  href?: string;
+};
+
+const PARTNERS: Partner[] = [
   {
     name: "KT Doctor",
     role: "Primary network",
@@ -24,11 +33,12 @@ const PARTNERS = [
     image: "/images/photo-doctor-portrait.jpg",
   },
   {
-    name: "Serendib Health",
-    role: "Diagnostics",
+    name: "Serendib Healthways",
+    role: "Pediatric IPA",
     icon: BiotechIcon,
-    body: "Same-week labs and imaging read by pediatric radiologists.",
+    body: "Our pediatric HMO/IPA partner, giving HMO families access to the whole Kids & Teens network.",
     image: "/images/photo-counseling-session.jpg",
+    href: "https://www.serendibhealthways.com",
   },
   {
     name: "Pediatric After Hours",
@@ -83,7 +93,8 @@ export default function Partners() {
           return (
             <Link
               key={partner.name}
-              href="/partners#network"
+              href={partner.href ?? "/partners#network"}
+              {...(partner.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={styles.row}
               onMouseEnter={() => setHovered(i)}
             >
